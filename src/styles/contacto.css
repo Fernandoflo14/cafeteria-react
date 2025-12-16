@@ -1,0 +1,222 @@
+:root {
+  /* ámbito raíz: variables globales reutilizables */
+  --bg: #e9dfd5; /* fondo general claro */
+  --panel: #2b1d14; /* fondo oscuro para héroes/topbar */
+  --panel2: #3a2a20; /* fondo medio para tarjetas/containers */
+  --text: #f5efe9; /* texto claro sobre fondos oscuros */
+  --muted: #c9b9ad; /* color de texto atenuado */
+  --accent: #d2a66a; /* color acento para botones/enlaces */
+  --border: #5a463c; /* color estándar de bordes */
+}
+
+* {
+  /* selector universal: aplica a todos los elementos */
+  box-sizing: border-box; /* incluye padding y borde dentro de width/height */
+}
+html,                                     /* reseteo de márgenes por defecto */
+body {
+  margin: 0; /* elimina el margen exterior inicial del navegador */
+}
+body {
+  /* estilos base del documento */
+  background: var(--bg); /* usa variable de fondo global */
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; /* tipografía de sistema */
+  color: #2a2a2a; /* color de texto principal sobre fondo claro */
+}
+.wrap {
+  /* contenedor centrado y con ancho máximo */
+  max-width: 1100px; /* limita ancho para legibilidad en desktop */
+  margin: 0 auto; /* centra horizontalmente */
+  padding: 0 16px; /* respiración lateral */
+}
+
+/* top */
+.topbar {
+  /* barra superior del sitio */
+  background: var(--panel); /* fondo oscuro coherente */
+  color: var(--text); /* texto claro para contraste */
+}
+.nav {
+  /* fila de navegación interna */
+  display: flex; /* coloca hijos en fila */
+  align-items: center; /* centra verticalmente */
+  justify-content: space-between; /* separa marca y enlaces a extremos */
+  padding: 14px 0; /* espacio vertical */
+}
+.brand {
+  /* enlace de marca */
+  font-weight: 700; /* negrita */
+  color: var(--text); /* color claro */
+  text-decoration: none; /* sin subrayado */
+}
+.links a {
+  /* enlaces del menú superior */
+  color: var(--text); /* color claro */
+  text-decoration: none; /* sin subrayado */
+  margin-left: 16px; /* separación entre enlaces */
+  opacity: 0.9; /* leve atenuación por defecto */
+}
+.links a[aria-current="page"] {
+  /* estado “página actual” accesible */
+  border-bottom: 2px solid var(--accent); /* subrayado con color acento */
+  opacity: 1; /* opacidad completa */
+}
+.links a:hover {
+  /* comportamiento al pasar el mouse */
+  opacity: 1; /* aumenta contraste */
+}
+
+/* héroe */
+.contact-hero {
+  /* bloque destacado superior de Contacto */
+  display: grid; /* usa grid para dos columnas */
+  grid-template-columns: 1.1fr 0.9fr; /* proporción texto:imagen */
+  gap: 20px; /* separación entre columnas */
+  background: var(--panel); /* fondo oscuro del héroe */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 28px; /* espacio interno */
+  margin: 22px 0; /* separación vertical externa */
+}
+.contact-hero__text {
+  /* columna de texto del héroe */
+  max-width: 560px; /* limita ancho de línea para lectura cómoda */
+}
+.kicker {
+  /* subtítulo pequeño (kicker) */
+  text-transform: uppercase; /* todo en mayúsculas */
+  letter-spacing: 0.2em; /* espaciado entre letras */
+  color: var(--muted); /* color atenuado */
+  margin: 0 0 6px; /* sin margen arriba, 6px abajo */
+}
+h1 {
+  /* título principal dentro del héroe */
+  margin: 0 0 8px; /* elimina margen superior, deja 8px abajo */
+}
+.lead {
+  /* párrafo destacado */
+  color: #f0e8df; /* tono claro cálido */
+}
+.cta-row {
+  /* fila con estado/acciones */
+  display: flex; /* alinea elementos en fila */
+  gap: 10px; /* separación entre elementos */
+  align-items: center; /* centra verticalmente */
+  margin: 12px 0 14px; /* márgenes superior e inferior */
+}
+.pill {
+  /* cápsulas visuales (hora/estado) */
+  border: 1px solid #6e5a4f; /* borde sutil */
+  border-radius: 999px; /* forma de pastilla */
+  padding: 6px 10px; /* espacio interno */
+  color: var(--text); /* texto claro */
+}
+.muted {
+  /* variante de color atenuado */
+  color: var(--muted); /* usa variable muteda */
+}
+.contact-hero__media img {
+  /* imagen del héroe (mapa) */
+  width: 100%; /* ocupa todo el ancho disponible */
+  height: auto; /* mantiene proporción */
+  border-radius: 12px; /* esquinas redondeadas */
+  border: 1px solid var(--border); /* borde sutil */
+  display: block; /* elimina espacio inline bajo la imagen */
+}
+
+/* grid */
+.grid-2 {
+  /* layout de dos columnas para cuerpo */
+  display: grid; /* activa grid layout */
+  grid-template-columns: 1fr 1fr; /* dos columnas iguales */
+  gap: 16px; /* separación entre columnas */
+  margin: 18px 0; /* margen vertical externo */
+}
+.card {
+  /* tarjeta contenedora (form e info) */
+  background: var(--panel2); /* fondo medio */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde */
+  border-radius: 10px; /* esquinas */
+  padding: 16px; /* espacio interno */
+}
+.card h2 {
+  /* título principal de tarjeta */
+  margin: 6px 0 12px; /* separaciones verticales */
+}
+h3 {
+  /* subtítulos secundarios (dentro de card) */
+  margin: 10px 0 6px; /* espaciamiento estándar */
+}
+
+/* formulario */
+label {
+  /* cada grupo de campo */
+  display: block; /* ocupa toda la fila */
+  margin: 8px 0; /* separa verticalmente */
+}
+.row {
+  /* fila con dos inputs lado a lado */
+  display: flex; /* activa flexbox */
+  gap: 12px; /* separación entre columnas */
+}
+input,                                    /* controles de formulario */
+select,
+textarea {
+  width: 100%; /* ocupan todo el ancho del contenedor padre */
+  background: #2f2219; /* fondo interno oscuro */
+  border: 1px solid var(--border); /* borde coherente */
+  color: var(--text); /* texto claro */
+  border-radius: 8px; /* esquinas redondeadas */
+  padding: 8px; /* espacio interno */
+}
+.actions {
+  /* fila de acciones del formulario */
+  display: flex; /* elementos en fila */
+  gap: 10px; /* separación entre elementos */
+  align-items: center; /* centra verticalmente */
+  margin-top: 10px; /* separación respecto al campo anterior */
+}
+.btn {
+  /* botón primario (Enviar) */
+  background: var(--accent); /* fondo acento */
+  color: #332317; /* texto oscuro para contraste sobre acento */
+  border: none; /* sin borde */
+  border-radius: 8px; /* esquinas redondeadas */
+  padding: 10px 14px; /* área clicable cómoda */
+  cursor: pointer; /* cursor de mano */
+}
+.btn:hover {
+  /* feedback al pasar mouse en botón */
+  filter: brightness(0.95); /* leve oscurecimiento */
+}
+
+/* info */
+.list {
+  /* lista de datos de contacto */
+  margin: 6px 0 10px 16px; /* empuja viñetas a la derecha y separa verticalmente */
+}
+.tabla {
+  /* tabla de horarios */
+  width: 100%; /* ocupa todo el ancho disponible */
+  border-collapse: collapse; /* colapsa bordes adyacentes */
+  margin: 6px 0; /* separación vertical */
+}
+.tabla th,                                /* celdas del encabezado */
+.tabla td {
+  /* celdas del cuerpo */
+  border-bottom: 1px solid var(--border); /* línea separadora inferior */
+  padding: 8px; /* espacio interno */
+  text-align: left; /* alinea contenido a la izquierda */
+}
+.steps {
+  /* lista ordenada de pasos */
+  margin: 6px 0 0 18px; /* separación superior y sangría izquierda */
+}
+
+/* pie */
+.foot {
+  /* pie de página del sitio */
+  padding: 18px 0; /* espacio vertical */
+  color: #5a463c; /* texto en tono marrón suave */
+}

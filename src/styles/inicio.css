@@ -1,0 +1,309 @@
+:root {
+  /* bloque de variables CSS disponibles en todo el documento */
+  --bg: #e9dfd5; /* color de fondo general (beige claro) */
+  --panel: #2b1d14; /* marrón oscuro para paneles y header */
+  --panel2: #3a2a20; /* marrón medio para tarjetas */
+  --text: #f5efe9; /* texto claro sobre fondos oscuros */
+  --muted: #c9b9ad; /* texto/acentos suaves */
+  --accent: #d2a66a; /* dorado para botones y links principales */
+}
+* {
+  /* selector universal: aplica a todos los elementos */
+  box-sizing: border-box; /* incluye borde y padding en el cálculo de ancho/alto */
+}
+html,                   /* reseteo de márgenes del documento */
+body {
+  /* se aplica tanto a <html> como a <body> */
+  margin: 0; /* elimina márgenes por defecto del navegador */
+}
+body {
+  /* reglas del cuerpo de la página */
+  background: var(--bg); /* usa la variable de color de fondo */
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; /* tipografía base */
+  color: #2a2a2a; /* color de texto por defecto (oscuro) */
+}
+.wrap {
+  /* contenedor central reutilizable */
+  max-width: 1100px; /* limita el ancho máximo del contenido */
+  margin: 0 auto; /* centra horizontalmente (auto a ambos lados) */
+  padding: 0 16px; /* respira a izquierda y derecha */
+}
+
+/* top */
+.topbar {
+  /* barra superior del sitio */
+  background: var(--panel); /* fondo marrón oscuro */
+  color: var(--text); /* texto claro */
+}
+.nav {
+  /* fila de navegación dentro de .topbar */
+  display: flex; /* distribuye hijos en línea */
+  align-items: center; /* centra verticalmente los hijos */
+  justify-content: space-between; /* separa brand y links a extremos */
+  padding: 14px 0; /* espacio vertical */
+}
+.brand {
+  /* enlace del logo/marca */
+  font-weight: 700; /* negrita */
+  color: var(--text); /* texto claro */
+  text-decoration: none; /* sin subrayado */
+}
+.links a {
+  /* enlaces del menú */
+  color: var(--text); /* texto claro */
+  text-decoration: none; /* sin subrayado */
+  margin-left: 16px; /* separación entre enlaces */
+  opacity: 0.9; /* leve transparencia */
+}
+.links a:hover {
+  /* estado hover de enlaces del menú */
+  opacity: 1; /* opacidad completa al pasar el mouse */
+  border-bottom: 2px solid var(--accent); /* subrayado con color acento */
+}
+
+/* hero */
+.hero {
+  /* bloque héroe de bienvenida */
+  display: grid; /* layout de dos columnas con grid */
+  grid-template-columns: 1.2fr 0.8fr; /* proporción texto:imagen */
+  gap: 20px; /* separación entre columnas */
+  background: var(--panel); /* fondo oscuro */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 28px; /* espacio interno */
+  margin: 22px 0; /* margen vertical respecto a otros bloques */
+}
+.kicker {
+  /* subtítulo pequeño del héroe */
+  text-transform: uppercase; /* mayúsculas */
+  letter-spacing: 0.2em; /* espaciado entre letras */
+  color: var(--muted); /* color suave */
+  margin: 0 0 6px; /* separa de lo siguiente */
+}
+h1 {
+  /* título principal del héroe (y otros h1) */
+  margin: 0 0 8px; /* elimina margen superior y deja inferior */
+}
+.lead {
+  /* párrafo destacado debajo del h1 */
+  color: #f0e8df; /* tono claro más cálido */
+}
+.cta-row {
+  /* fila de llamadas a la acción */
+  display: flex; /* acomoda hijos en línea */
+  gap: 10px; /* espacio entre elementos */
+  align-items: center; /* centra verticalmente */
+  margin: 12px 0 18px; /* separación arriba y abajo */
+}
+.btn {
+  /* estilo de botón principal */
+  background: var(--accent); /* fondo dorado */
+  color: #332317; /* texto oscuro para contraste */
+  padding: 10px 14px; /* tamaño del botón */
+  border-radius: 8px; /* esquinas redondeadas */
+  text-decoration: none; /* sin subrayado (es un <a>) */
+  font-weight: 600; /* seminegrita */
+}
+.pill {
+  /* cápsulas informativas (hora/estado) */
+  border: 1px solid #f5f5f5; /* borde sutil */
+  border-radius: 999px; /* forma pastilla redonda */
+  padding: 6px 10px; /* espacio interno */
+  color: var(--text); /* texto claro */
+}
+.sizes {
+  /* contenedor de chips de tamaños */
+  display: flex; /* en línea */
+  gap: 8px; /* separación entre chips */
+}
+.size {
+  /* chip individual de tamaño */
+  background: var(--panel2); /* fondo marrón medio */
+  border: 1px solid #5a463c; /* borde */
+  border-radius: 16px; /* esquinas redondeadas */
+  padding: 6px 10px; /* espacio interno */
+  color: var(--muted); /* texto suave */
+  font-size: 0.9rem; /* tamaño ligeramente pequeño */
+}
+.hero-media img {
+  /* imagen del héroe */
+  width: 100%; /* ocupa el ancho de su columna */
+  height: auto; /* mantiene proporción */
+  border-radius: 8px; /* esquinas redondeadas */
+  display: block; /* elimina espacio inferior como línea base */
+}
+
+/* about */
+.about {
+  /* sección “Sobre nosotros” */
+  display: grid; /* dos columnas */
+  grid-template-columns: 1fr 1fr; /* 50% y 50% */
+  gap: 16px; /* separación entre columnas */
+  margin: 18px 0; /* margen vertical externo */
+}
+.about-text {
+  /* tarjeta de texto de la izquierda */
+  background: var(--panel2); /* fondo medio */
+  color: var(--text); /* texto claro */
+  padding: 16px; /* espacio interno */
+  border-radius: 10px; /* esquinas redondeadas */
+}
+.about-media img {
+  /* imagen de la derecha */
+  width: 100%; /* llena el contenedor */
+  height: 100%; /* iguala la altura del contenedor */
+  object-fit: cover; /* recorta para cubrir sin deformarse */
+  border-radius: 10px; /* esquinas redondeadas */
+}
+
+/* destacados */
+.destacados {
+  /* bloque de destacados */
+  margin: 18px 0; /* margen vertical */
+}
+.sec-head {
+  /* cabecera de la sección de destacados */
+  display: flex; /* título a la izquierda, link a la derecha */
+  align-items: center; /* alineación vertical */
+  justify-content: space-between; /* separa extremos */
+}
+.cards {
+  /* grilla de tarjetas de productos */
+  display: grid; /* layout de rejilla */
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 12px; /* separación entre tarjetas */
+  margin-top: 10px; /* espacio con respecto al header de la sección */
+}
+.card {
+  /* tarjeta individual */
+  background: var(--panel2); /* fondo medio */
+  border-radius: 10px; /* esquinas */
+  padding: 10px; /* espacio interno */
+  color: var(--text); /* texto claro */
+  text-align: center; /* centra el texto */
+}
+.card img {
+  /* imagen dentro de la tarjeta */
+  width: 100%; /* ocupa todo el ancho de la tarjeta */
+  height: 140px; /* altura fija */
+  object-fit: cover; /* recorte para cubrir */
+  border-radius: 6px; /* esquinas suaves */
+  border: 1px solid #5a463c; /* borde sutil */
+}
+.link {
+  /* enlaces estilo acento */
+  color: var(--accent); /* color dorado */
+  text-decoration: none; /* sin subrayado */
+}
+.link:hover {
+  /* al pasar el mouse */
+  text-decoration: underline; /* subraya para indicar interacción */
+}
+
+/* pasos */
+.pasos {
+  /* contenedor de la guía de pasos */
+  background: var(--panel2); /* fondo medio */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas */
+  padding: 16px; /* espacio interno */
+  margin: 18px 0; /* margen vertical */
+}
+.steps {
+  /* fila que contiene los pasos */
+  display: flex; /* pasos en línea */
+  gap: 16px; /* separación entre pasos */
+}
+.step {
+  /* tarjeta de cada paso */
+  background: #2f2219; /* tono aún más oscuro dentro del panel */
+  border: 1px solid #5a463c; /* borde sutil */
+  border-radius: 8px; /* esquinas */
+  padding: 12px; /* espacio interno */
+  flex: 1; /* cada paso ocupa el mismo ancho */
+}
+.num {
+  /* círculo con el número del paso */
+  width: 28px; /* ancho del círculo */
+  height: 28px; /* alto del círculo */
+  border-radius: 50%; /* lo vuelve circular */
+  background: var(--accent); /* fondo dorado */
+  color: #332317; /* texto oscuro para contraste */
+  display: inline-flex; /* centra el número dentro del círculo */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  font-weight: 700; /* número en negrita */
+  margin-right: 6px; /* separa del texto */
+}
+
+/* horarios */
+.horarios {
+  /* sección de horarios y promos en dos columnas */
+  display: grid; /* rejilla de 2 columnas */
+  grid-template-columns: 1fr 1fr; /* mitad y mitad */
+  gap: 16px; /* separación entre tarjetas */
+  margin: 18px 0; /* margen vertical */
+}
+.box {
+  /* tarjeta genérica de la sección */
+  background: var(--panel2); /* fondo medio */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas */
+  padding: 16px; /* espacio interno */
+}
+.tabla {
+  /* tabla de horarios */
+  width: 100%; /* ocupa todo el ancho de la tarjeta */
+  border-collapse: collapse; /* colapsa bordes para estilo limpio */
+  margin-top: 6px; /* separación del título */
+}
+.tabla th,               /* celdas de encabezado */
+.tabla td {
+  /* celdas normales */
+  border-bottom: 1px solid #5a463c; /* línea separadora entre filas */
+  padding: 8px; /* espacio interno de celdas */
+  text-align: left; /* alinea el texto a la izquierda */
+}
+
+/* ubicación */
+.ubicacion {
+  /* tarjeta de ubicación */
+  background: var(--panel2); /* fondo medio */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas */
+  padding: 16px; /* espacio interno */
+  margin: 18px 0; /* margen vertical */
+}
+.mapa img {
+  /* imagen del mapa */
+  width: 100%; /* ocupa todo el ancho de su contenedor */
+  height: 220px; /* altura fija para proporción uniforme */
+  object-fit: cover; /* recorta sin deformar */
+  border-radius: 8px; /* esquinas suaves */
+  border: 1px solid #5a463c; /* borde sutil */
+}
+
+/* pie */
+.foot {
+  /* pie de página */
+  padding: 18px 0; /* espacio vertical */
+  color: #5a463c; /* texto con tono marrón */
+}
+.list {
+  /* listas con viñetas dentro de tarjetas */
+  margin: 6px 0 0 16px; /* empuja la lista hacia la derecha y separa arriba */
+}
+/* "Cómo ordenar": enlaces en negrita, sin azul/morado */
+.pasos a,                /* enlaces dentro de la sección .pasos */
+.pasos a:visited,        /* estado visitado (mismo color) */
+.pasos a:active {
+  /* estado active (mismo color) */
+  color: inherit; /* hereda el color del texto del contenedor */
+  font-weight: 700; /* pone el enlace en negrita */
+  text-decoration: none; /* quita el subrayado por defecto */
+}
+
+.pasos a:hover {
+  /* al pasar el mouse sobre enlaces de .pasos */
+  text-decoration: underline; /* subraya como feedback visual */
+}

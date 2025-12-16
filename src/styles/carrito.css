@@ -1,0 +1,243 @@
+:root {
+  /* Ámbito raíz: define variables CSS globales */
+  --bg: #e9dfd5; /* color de fondo general del sitio */
+  --panel: #2b1d14; /* marrón oscuro: headers y héroes */
+  --panel2: #3a2a20; /* marrón medio: tarjetas y contenedores */
+  --text: #f5efe9; /* texto claro sobre fondos oscuros */
+  --muted: #6b5a50; /* texto secundario (apagadito) */
+  --accent: #d2a66a; /* acento: botones y énfasis */
+  --border: #5a463c; /* color estándar de bordes */
+}
+
+* {
+  /* selector universal para todos los elementos */
+  box-sizing: border-box; /* incluye padding y borde en width/height */
+}
+html,                              /* reseteo de márgenes del documento */
+body {
+  margin: 0; /* elimina margen por defecto del navegador */
+}
+body {
+  /* estilos base del documento */
+  background: var(--bg); /* aplica color de fondo global */
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; /* familia tipográfica */
+  color: #2a2a2a; /* color de texto principal sobre fondos claros */
+}
+.wrap {
+  /* contenedor centrado y con ancho máximo */
+  max-width: 1100px; /* limita el ancho para legibilidad en desktop */
+  margin: 0 auto; /* centra horizontalmente */
+  padding: 0 16px; /* respiración lateral para que no pegue a los bordes */
+}
+
+/* top */
+.topbar {
+  /* barra superior de navegación */
+  background: var(--panel); /* fondo oscuro coherente */
+  color: var(--text); /* texto claro para contraste */
+}
+.nav {
+  /* fila de navegación dentro de .topbar */
+  display: flex; /* coloca hijos (marca y enlaces) en línea */
+  align-items: center; /* centra verticalmente */
+  justify-content: space-between; /* separa extremos: marca a la izq, links a la der */
+  padding: 14px 0; /* espacio vertical de la barra */
+}
+.brand {
+  /* enlace de marca (logo textual) */
+  font-weight: 700; /* negrita */
+  color: var(--text); /* color de texto claro */
+  text-decoration: none; /* sin subrayado */
+}
+.links a {
+  /* enlaces del menú superior */
+  color: var(--text); /* mantienen color claro */
+  text-decoration: none; /* sin subrayado */
+  margin-left: 16px; /* separación entre enlaces */
+  opacity: 0.9; /* ligera baja de intensidad por defecto */
+}
+.links a[aria-current="page"] {
+  /* estado “página actual” accesible */
+  border-bottom: 2px solid var(--accent); /* subrayado con color acento */
+  opacity: 1; /* visibilidad total */
+}
+.links a:hover {
+  /* estado hover de enlaces */
+  opacity: 1; /* incrementa contraste al pasar el mouse */
+}
+
+/* HÉROE del carrito */
+.cart-hero {
+  /* bloque superior con texto e imagen */
+  display: grid; /* usa grid para dos columnas */
+  grid-template-columns: 1.1fr 0.9fr; /* proporción texto:imagen */
+  gap: 20px; /* separación entre columnas */
+  background: var(--panel); /* fondo oscuro del héroe */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas redondeadas del bloque */
+  padding: 28px; /* espacio interno general */
+  margin: 22px 0; /* separación vertical respecto a otros bloques */
+}
+.cart-hero__text {
+  /* columna de texto del héroe */
+  max-width: 560px; /* limita la línea para mejor lectura */
+}
+.kicker {
+  /* subtítulo pequeño del héroe */
+  text-transform: uppercase; /* lo pone en mayúsculas */
+  letter-spacing: 0.2em; /* aumenta el espacio entre letras */
+  color: #c9b9ad; /* tono suave específico del kicker */
+  margin: 0 0 6px; /* sin margen superior, 6px inferior */
+}
+h1 {
+  /* título principal dentro del héroe */
+  margin: 0 0 8px; /* elimina margen superior y deja 8px abajo */
+}
+.lead {
+  /* párrafo destacado del héroe */
+  color: #f0e8df; /* tono claro cálido para destacar */
+}
+.cta-row {
+  /* fila con botón y cápsulas de estado */
+  display: flex; /* organiza en línea el botón y las pills */
+  gap: 10px; /* separación entre elementos */
+  align-items: center; /* centrado vertical */
+  margin: 12px 0 14px; /* márgenes superior e inferior */
+}
+.pill {
+  /* cápsulas de información (hora/estado) */
+  border: 1px solid #6e5a4f; /* borde sutil */
+  border-radius: 999px; /* forma pastilla redondeada */
+  padding: 6px 10px; /* espacio interno */
+  color: var(--text); /* texto claro */
+  background: transparent; /* sin relleno para estilo “ghost” */
+}
+.status {
+  /* línea de estado debajo de CTA */
+  margin-top: 6px; /* separación con CTA */
+  color: #d7c7b7; /* tono suave */
+}
+.cart-hero__media img {
+  /* imagen del héroe (columna derecha) */
+  width: 100%; /* ocupa el ancho de su columna */
+  height: auto; /* mantiene proporción original */
+  border-radius: 12px; /* esquinas redondeadas */
+  border: 1px solid var(--border); /* borde sutil coherente */
+  display: block; /* elimina espacio inline bajo la imagen */
+}
+
+/* botones */
+.btn {
+  /* botón base reutilizable */
+  background: var(--accent); /* color acento como fondo */
+  color: #332317; /* texto oscuro para buen contraste */
+  border: none; /* sin borde externo (lo hace limpio) */
+  border-radius: 8px; /* esquinas redondeadas */
+  padding: 10px 14px; /* área clicable cómoda */
+  cursor: pointer; /* cursor de mano */
+  text-decoration: none; /* si es <a>, sin subrayado */
+  display: inline-block; /* respeta padding y permite alineación en línea */
+}
+.btn:hover {
+  /* estado hover del botón base */
+  filter: brightness(0.95); /* sutil oscurecimiento para feedback */
+}
+.btn.ghost {
+  /* variante “fantasma” sobre fondo oscuro */
+  background: #2b1d14; /* usa el mismo tono del panel oscuro */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde para delimitar el botón */
+}
+.btn.danger {
+  /* variante de acción peligrosa (vaciar) */
+  background: #a35050; /* rojo apagado */
+  color: #fff; /* texto blanco para contraste */
+}
+
+/* tabla */
+.cart {
+  /* contenedor de la tabla del carrito */
+  background: var(--panel2); /* fondo marrón medio */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde que define la tarjeta */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 12px; /* espacio interno */
+}
+.tabla {
+  /* tabla de ítems */
+  width: 100%; /* ocupa todo el ancho disponible */
+  border-collapse: collapse; /* colapsa bordes dobles entre celdas */
+}
+.tabla th,                          /* celdas de encabezado */
+.tabla td {
+  /* celdas normales */
+  border-bottom: 1px solid var(--border); /* línea separadora horizontal */
+  padding: 10px; /* espacio interno de cada celda */
+  text-align: left; /* alinea contenidos a la izquierda */
+}
+.tabla th {
+  /* aspecto del encabezado */
+  color: #e7dbcf; /* tono más claro que el texto normal */
+}
+.input {
+  /* input numérico de cantidad */
+  width: 64px; /* ancho fijo para consistencia */
+  background: #2f2219; /* fondo oscuro “interior” */
+  border: 1px solid var(--border); /* borde consistente con el resto */
+  color: var(--text); /* texto claro */
+  border-radius: 8px; /* esquinas redondeadas */
+  padding: 6px; /* espacio interno */
+}
+.btn-mini {
+  /* botón pequeño de acciones por fila */
+  background: #2b1d14; /* fondo oscuro */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde sutil */
+  border-radius: 8px; /* esquinas suaves */
+  padding: 6px 8px; /* área clicable compacta */
+  cursor: pointer; /* cursor de mano */
+}
+.btn-mini:hover {
+  /* feedback hover del mini botón */
+  background: #24180f; /* oscurece un poco */
+}
+.empty {
+  /* mensaje cuando el carrito está vacío */
+  display: none; /* oculto por defecto; JS lo mostrará */
+  padding: 12px; /* espacio interno */
+  background: #2f2219; /* fondo oscuro diferenciado */
+  border: 1px dashed var(--border); /* borde discontinuo para llamar la atención */
+  border-radius: 8px; /* esquinas redondeadas */
+  color: #d7c7b7; /* texto suave */
+  margin-top: 10px; /* separación respecto a la tabla */
+}
+
+/* resumen */
+.resumen {
+  /* bloque inferior con totales y botones */
+  display: flex; /* coloca totales y acciones en fila */
+  justify-content: space-between; /* separa a extremos */
+  align-items: flex-start; /* alinea arriba verticalmente */
+  margin: 16px 0 26px; /* margen superior e inferior */
+}
+.totales {
+  /* caja de números (subtotal, descuento, total) */
+  background: var(--panel2); /* fondo a juego con la tabla */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde */
+  border-radius: 10px; /* esquinas */
+  padding: 12px; /* espacio interno */
+  min-width: 280px; /* ancho mínimo para que no se comprima demasiado */
+}
+.acciones {
+  /* contenedor de botones de acción */
+  display: flex; /* botones en línea */
+  gap: 10px; /* separación entre botones */
+}
+
+/* pie */
+.foot {
+  /* pie de página */
+  padding: 18px 0; /* espacio vertical */
+  color: #5a463c; /* color de texto secundario */
+}

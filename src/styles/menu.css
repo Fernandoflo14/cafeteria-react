@@ -1,0 +1,204 @@
+/* :root — variables globales reutilizables en todo el CSS */
+:root {
+  --bg: #e9dfd5; /* color de fondo general */
+  --panel: #2b1d14; /* panel/encabezado oscuro */
+  --panel2: #3a2a20; /* tarjetas y secciones medias */
+  --text: #f5efe9; /* texto claro sobre fondos oscuros */
+  --muted: #c9b9ad; /* acento suave para textos secundarios */
+  --accent: #d2a66a; /* color acento para botones/links */
+  --border: #5a463c; /* color de bordes */
+}
+
+/* * — selector universal (afecta a todos los elementos) */
+* {
+  box-sizing: border-box; /* ancho/alto incluye padding y borde */
+}
+/* html y body — reseteo de márgenes del navegador */
+html,
+body {
+  margin: 0; /* elimina el margen exterior por defecto */
+}
+/* body — estilos base del documento */
+body {
+  background: var(--bg); /* aplica color de fondo global */
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; /* tipografía de sistema */
+  color: #2a2a2a; /* color de texto principal (oscuro) */
+}
+/* .wrap — contenedor centrado y con ancho máximo */
+.wrap {
+  max-width: 1100px; /* limita el ancho de lectura */
+  margin: 0 auto; /* centra horizontalmente */
+  padding: 0 16px; /* respiración lateral */
+}
+
+/* barra superior */
+.topbar {
+  background: var(--panel); /* fondo oscuro del header */
+  color: var(--text); /* texto claro en header */
+}
+.nav {
+  display: flex; /* distribuye hijos en una fila */
+  align-items: center; /* centra verticalmente los hijos */
+  justify-content: space-between; /* separa marca y links a extremos */
+  padding: 14px 0; /* espacio vertical */
+}
+.brand {
+  font-weight: 700; /* marca en negrita */
+  color: var(--text); /* color claro */
+  text-decoration: none; /* sin subrayado */
+}
+.links a {
+  color: var(--text); /* enlaces del nav en claro */
+  text-decoration: none; /* sin subrayado */
+  margin-left: 16px; /* separa cada enlace */
+  opacity: 0.9; /* leve transparencia */
+}
+.links a[aria-current="page"] {
+  border-bottom: 2px solid var(--accent); /* subrayado para la página activa */
+  opacity: 1; /* opacidad completa en activo */
+}
+.links a:hover {
+  opacity: 1; /* opacidad completa en hover */
+}
+
+/* HÉROE del Menú */
+.menu-hero {
+  display: grid; /* dos columnas con grid */
+  grid-template-columns: 1.1fr 0.9fr; /* proporción texto:imagen */
+  gap: 20px; /* espacio entre columnas */
+  background: var(--panel); /* fondo oscuro */
+  color: var(--text); /* texto claro */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 28px; /* espacio interno */
+  margin: 22px 0; /* margen vertical externo */
+}
+.menu-hero__text {
+  max-width: 560px; /* limita ancho del bloque de texto */
+}
+.kicker {
+  text-transform: uppercase; /* pone el subtítulo en mayúsculas */
+  letter-spacing: 0.2em; /* separa letras para estilo “kicker” */
+  color: var(--muted); /* color suave */
+  margin: 0 0 6px; /* separa del siguiente elemento */
+}
+h1 {
+  margin: 0 0 8px; /* elimina margen sup. y deja margen inf. */
+}
+.lead {
+  color: #f0e8df; /* tono claro más cálido para el texto destacado */
+}
+.cta-row {
+  display: flex; /* alinea botón y pastillas en fila */
+  gap: 10px; /* separación entre elementos */
+  align-items: center; /* centra verticalmente */
+  margin: 12px 0 14px; /* separación arriba y abajo */
+}
+.btn {
+  background: var(--accent); /* color de fondo del botón */
+  color: #332317; /* texto oscuro para contraste */
+  padding: 10px 14px; /* área clicable cómoda */
+  border-radius: 8px; /* esquinas redondeadas */
+  text-decoration: none; /* sin subrayado (es <a>) */
+  font-weight: 600; /* seminegrita */
+}
+.pill {
+  border: 1px solid #6e5a4f; /* borde de la cápsula */
+  border-radius: 999px; /* forma de pastilla */
+  padding: 6px 10px; /* espacio interno */
+  color: var(--text); /* texto claro */
+}
+.sizes-row {
+  display: flex; /* lista horizontal de tamaños */
+  gap: 8px; /* separación entre chips */
+  margin-top: 6px; /* separa de la fila anterior */
+  list-style: none; /* quita viñetas del <ul> */
+  padding: 0; /* quita padding por defecto del <ul> */
+}
+.size {
+  background: var(--panel2); /* fondo medio del chip */
+  border: 1px solid var(--border); /* borde definido por variable */
+  border-radius: 16px; /* esquinas redondeadas */
+  padding: 6px 10px; /* espacio interno */
+  color: #d7c7b7; /* texto suave, legible */
+  font-size: 0.9rem; /* tamaño de letra del chip */
+}
+.status {
+  margin-top: 10px; /* separa de la fila de tamaños */
+  color: #d7c7b7; /* tono suave para el estado del carrito */
+}
+.menu-hero__media img {
+  width: 100%; /* ocupa todo el ancho de su columna */
+  height: auto; /* mantiene proporción */
+  border-radius: 12px; /* esquinas redondeadas */
+  border: 1px solid var(--border); /* borde sutil */
+  display: block; /* elimina espacio base de imágenes inline */
+}
+
+/* GRID de productos */
+.grid {
+  display: grid; /* rejilla para tarjetas */
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  gap: 14px; /* separación entre tarjetas */
+  margin: 16px 0 28px; /* margen superior e inferior */
+}
+.item {
+  background: var(--panel2); /* fondo de la tarjeta */
+  color: var(--text); /* texto claro */
+  border: 1px solid var(--border); /* borde de la tarjeta */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 12px; /* espacio interno */
+}
+.item img {
+  width: 100%; /* imagen ocupa ancho completo de tarjeta */
+  height: 140px; /* altura fija para uniformidad */
+  object-fit: cover; /* recorta sin deformar */
+  border-radius: 6px; /* esquinas suaves */
+  border: 1px solid var(--border); /* borde sutil de imagen */
+}
+.item h3 {
+  margin: 8px 0 4px; /* espacio arriba y abajo del título del producto */
+}
+.badge {
+  display: inline-block; /* permite padding y borde sin ocupar toda la línea */
+  border: 1px solid var(--border); /* borde del distintivo */
+  border-radius: 999px; /* forma de pastilla */
+  padding: 4px 8px; /* espacio interno */
+  color: #d7c7b7; /* texto suave */
+  font-size: 0.85rem; /* tamaño compacto */
+}
+.row {
+  display: flex; /* alinea select, botón y precio en fila */
+  gap: 8px; /* separación entre controles */
+  align-items: center; /* centra verticalmente */
+  margin-top: 8px; /* separa del bloque anterior */
+}
+select,
+button {
+  border: 1px solid var(--border); /* mismo borde para inputs y botones */
+  border-radius: 8px; /* esquinas redondeadas */
+}
+select {
+  background: #2f2219; /* fondo oscuro para el <select> */
+  color: var(--text); /* texto claro en el select */
+  padding: 6px; /* espacio interno */
+}
+button {
+  background: #2b1d14; /* fondo oscuro consistente con la paleta */
+  color: var(--text); /* texto claro */
+  padding: 8px 10px; /* área clicable */
+  cursor: pointer; /* cursor de mano al pasar por encima */
+}
+button:hover {
+  background: #24180f; /* oscurece ligeramente en hover como feedback */
+}
+.price {
+  margin-left: auto; /* empuja el precio al extremo derecho de la fila */
+  font-weight: 700; /* muestra el precio en negrita */
+  color: var(--accent); /* usa color acento para destacarlo */
+}
+
+/* pie */
+.foot {
+  padding: 18px 0; /* espacio vertical en el pie */
+  color: #5a463c; /* texto en tono marrón suave */
+}
